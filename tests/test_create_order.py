@@ -4,12 +4,12 @@ from uuid import uuid4
 from playwright.sync_api import Page, expect
 
 
-def test_create_order(page: Page):
-    # Give this order a unique customer name
+def test_create_order(page: Page, app_server):
+        # Give this order a unique customer name
     customer = f"QA Customer {uuid4().hex[:8]}"
 
     # Open the New Order form
-    page.goto("http://127.0.0.1:5002/orders/new")
+    page.goto(app_server["url"] + "/orders/new")
 
     # Fill in the order details
     page.locator("#customer").fill(customer)
@@ -23,7 +23,7 @@ def test_create_order(page: Page):
     page.get_by_role("button", name="Save order").click()
 
     # Check that we return to the homepage
-    expect(page).to_have_url("http://127.0.0.1:5002/")
+    expect(page).to_have_url(app_server["url"] + "/")
 
     # Find the order we just created
     order_row = page.locator("tbody tr").filter(

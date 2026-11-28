@@ -1,21 +1,19 @@
 
-import os
 import sqlite3
 from uuid import uuid4
 
 from playwright.sync_api import Page, expect
 
 
-def test_order_saved_in_database(page: Page):
+def test_order_saved_in_database(page: Page, app_server):
     # Create a unique name for this test order
     customer = f"SQL Test Customer {uuid4().hex[:8]}"
 
     # Find the database used by our test server
-    database_path = os.environ.get("TEST_DB_PATH")
-    assert database_path, "TEST_DB_PATH is missing"
+    database_path = app_server["database"]
 
     # Open OrderSprout and create a new order
-    page.goto("http://127.0.0.1:5002/orders/new")
+    page.goto(app_server["url"] + "/orders/new")
 
     page.locator("#customer").fill(customer)
     page.locator("#item").fill("Chocolate cake")
@@ -27,7 +25,7 @@ def test_order_saved_in_database(page: Page):
     page.get_by_role("button", name="Save order").click()
 
     # Check that the application returns to the homepage
-    expect(page).to_have_url("http://127.0.0.1:5002/")
+    expect(page).to_have_url(app_server["url"] + "/")
 
     # Open the SQLite database and find our new order
     connection = sqlite3.connect(database_path)

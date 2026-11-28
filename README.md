@@ -38,26 +38,54 @@ Checks:
 
 Test result: PASSED locally using Chromium on 25 November 2026.
 
-## Running Tests Locally
 
-Start the OrderSprout application separately
-on http://127.0.0.1:5001.
+## Running the Tests
 
-Install the QA project's dependencies:
+The tests use OrderSprout, a separate Flask application.
 
-    python -m pip install -r requirements.txt
-    python -m playwright install chromium
+### Requirements
 
-Execute:
+- Python and the packages in requirements.txt
+- Chromium installed through Playwright
+- OrderSprout available in a sibling folder on Desktop
+- A Python virtual environment inside OrderSprout
 
-    python -m pytest tests/ -v --headed
+### Run All Tests
+
+Activate the QA Lab virtual environment:
+
+    source .venv/bin/activate
+
+Run:
+
+    python -m pytest tests/ -v
+
+The test setup automatically starts OrderSprout
+with a temporary SQLite database.
+
+After the tests finish, the Flask server is stopped.
+
+### Generate an HTML Report
+
+    python -m pytest tests/ -v --html=reports/test-report.html --self-contained-html
+
+Open the report:
+
+    open reports/test-report.html
+
+### Current Test Coverage
+
+- Homepage smoke test
+- Create order and verify displayed information
+- Create order and validate database values using SQL
+
+The project is still in development.
+Additional tests and GitHub Actions are planned.
+
 
 ## Current Status
 
 Work in progress.
-
-Next milestone: automate creating an order using
-an isolated SQLite test database.
 
 ## Notes
 
