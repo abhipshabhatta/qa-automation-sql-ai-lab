@@ -1,0 +1,63 @@
+
+name: QA Automated Tests
+
+# Run tests when code is pushed or a pull request is opened
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    
+    runs-on: ubuntu-24.04
+
+
+    steps:
+      # Download our QA project
+      - name: Get QA project
+        uses: actions/checkout@v4
+        with:
+          path: QA-automation-SQL-AI-lab
+
+      # Download the application we want to test
+      - name: Get OrderSprout
+        uses: actions/checkout@v4
+        with:
+          repository: abhipshabhatta/OrderSprout
+          path: OrderSprout
+
+      # Install Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # Prepare OrderSprout
+      - name: Install OrderSprout dependencies
+        run: |
+          python -m venv OrderSprout/.venv
+          OrderSprout/.venv/bin/python -m pip install -r OrderSprout/requirements.txt
+
+      # Install our QA testing tools
+      - name: Install QA dependencies
+        run: |
+          python -m pip install -r QA-automation-SQL-AI-lab/requirements.txt
+          python -m playwright install --with-deps chromium
+
+      # Run all tests
+      - name: Run automated tests
+        working-directory: QA-automation-SQL-AI-lab
+        run: |
+          mkdir -p reports
+          python -m pytest tests/ -v --html=reports/test-report.html --self-contained-html
+
+      # Save the HTML test report
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-test-report
+          path: QA-automation-SQL-AI-lab/reports/test-report.html
+          if-no-files-found: warn
