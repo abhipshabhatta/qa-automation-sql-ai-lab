@@ -175,8 +175,6 @@ The order was found in the test database, and all the checked values matched the
 
 ### Result
 
-**PASS — 28 November 2026**
-
 The SQL test passed individually, and the complete three-test suite also passed.
 
 ### Issue encountered
@@ -194,3 +192,39 @@ I also learned how to investigate a connection error and correct the test config
 ### Limitation
 
 The tests currently require a locally running OrderSprout server and a matching test database path. Automatic setup and cleanup are planned.
+
+
+## Automatic Test Environment Setup
+
+### What I wanted to improve
+
+Previously, I had to start OrderSprout manually
+and copy the temporary database path between
+Terminal windows.
+
+I wanted to make the test process easier.
+
+### What I changed
+
+I created a conftest.py file using a Pytest fixture.
+
+The fixture automatically:
+
+- Creates a temporary SQLite database
+- Starts the OrderSprout application
+- Waits until the application is ready
+- Shares the server address with the tests
+- Stops the server after testing
+
+### Test result
+
+The three automated tests passed using the
+new automatic setup.
+
+### What I learned
+
+I learned how Pytest fixtures can prepare
+the test environment automatically.
+
+This reduces manual setup and helps make
+automated tests easier to repeat.
