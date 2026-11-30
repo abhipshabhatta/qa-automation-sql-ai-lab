@@ -1,96 +1,133 @@
 
 # QA Automation, SQL & AI Lab
 
-A practical software quality assurance portfolio project
-developed while studying Computer Science at EPITA.
+A personal QA testing project using Python, Playwright,
+Pytest and SQLite.
 
-## Project Objectives
+## About This Project
 
-- Automate web application testing with Python and Playwright
-- Learn SQL database validation using SQLite
-- Explore AI-assisted test design and review
-- Practice Git, GitHub, and CI/CD workflows
+I created this project to learn software quality assurance
+through practical testing.
 
-## Application Under Test
+I use OrderSprout, my separate Flask order-management
+application, as the application under test.
 
-OrderSprout, a personal Flask order-management web application.
+My goal is to learn browser automation, SQL validation,
+test reporting, GitHub workflows and AI-assisted testing.
 
-The application and QA testing project are maintained
-in separate repositories.
+## Technologies Used
 
-## Technologies
-
-- Python
-- Playwright
-- Pytest
-- SQLite (planned)
-- Git and GitHub
+- Python - writing automated tests
+- Playwright - interacting with the website
+- Pytest - running tests and checking results
+- SQLite and SQL - validating saved order data
+- Git and GitHub - version control
+- GitHub Actions - automated test execution
+- pytest-html - generating HTML test reports
 
 ## Automated Tests
 
-### Homepage Smoke Test
-
+### AUTO-001: Homepage Smoke Test
 File: tests/test_orders_ui.py
 
-Checks:
-- The homepage returns HTTP status 200.
-- The webpage body is visible.
+Checks that the homepage opens, returns HTTP 200,
+and displays visible content.
 
-Test result: PASSED locally using Chromium on 25 November 2026.
+### AUTO-002: Create an Order
+File: tests/test_create_order.py
 
+Creates an order using Playwright and checks
+the displayed order information, including
+the remaining balance.
 
-## Running the Tests
+### AUTO-003: Database Validation
+File: tests/test_orders_database.py
 
-The tests use OrderSprout, a separate Flask application.
+Creates an order through the website and uses SQL
+to verify that the correct information was
+saved in the SQLite database.
 
-### Requirements
+## Automatic Test Setup
 
-- Python and the packages in requirements.txt
-- Chromium installed through Playwright
-- OrderSprout available in a sibling folder on Desktop
-- A Python virtual environment inside OrderSprout
+The tests use a Pytest fixture in tests/conftest.py.
 
-### Run All Tests
+The fixture automatically:
+- Creates a temporary SQLite database
+- Starts OrderSprout
+- Waits until the application is ready
+- Provides the server address to the tests
+- Stops the server after testing
 
-Activate the QA Lab virtual environment:
+## Running Tests Locally
+
+The QA Lab and OrderSprout must be in sibling folders,
+and OrderSprout must have its own Python environment.
+
+Activate the QA Lab environment:
 
     source .venv/bin/activate
 
-Run:
+Install the QA dependencies if needed:
+
+    python -m pip install -r requirements.txt
+    python -m playwright install chromium
+
+Run all tests:
 
     python -m pytest tests/ -v
 
-The test setup automatically starts OrderSprout
-with a temporary SQLite database.
-
-After the tests finish, the Flask server is stopped.
-
-### Generate an HTML Report
+Generate an HTML report:
 
     python -m pytest tests/ -v --html=reports/test-report.html --self-contained-html
 
-Open the report:
+Open the report on macOS:
 
     open reports/test-report.html
 
-### Current Test Coverage
+## GitHub Actions (CI)
 
-- Homepage smoke test
-- Create order and verify displayed information
-- Create order and validate database values using SQL
+GitHub Actions runs the automated test suite when
+changes are pushed to main or a pull request
+targets main.
 
-The project is still in development.
-Additional tests and GitHub Actions are planned.
+The workflow:
+1. Downloads the QA Lab and OrderSprout
+2. Sets up Python
+3. Installs the dependencies
+4. Installs Chromium
+5. Runs the tests
+6. Uploads an HTML test report
 
+Workflow file: .github/workflows/qa-tests.yml
 
-## Current Status
+All three automated tests passed in the verified
+GitHub Actions run on 28 November 2026.
 
-Work in progress.
+## SQL Practice
 
-## Notes
+The sql/check_orders.sql file contains an SQL
+query for reading orders and calculating
+outstanding payment amounts.
 
-Automated tests currently require OrderSprout
-to be running locally.
+## What I Learned
 
-SQL validation and AI-assisted testing will be
-implemented in future feature branches.
+- Writing automated browser tests
+- Checking expected and actual results
+- Using SQL to validate database information
+- Investigating test failures
+- Using Git branches and pull requests
+- Automating test environment setup
+- Running tests with GitHub Actions
+
+## Next Steps
+
+- Add more order-management test cases
+- Test invalid inputs and payment calculations
+- Expand SQL validation
+- Explore AI-assisted test design and review
+
+## Project Status
+
+Ongoing personal learning project.
+
+AI-assisted testing has not yet been implemented.
