@@ -228,3 +228,53 @@ the test environment automatically.
 
 This reduces manual setup and helps make
 automated tests easier to repeat.
+
+
+
+## AUTO-005 - Invalid Payment Validation
+
+### What I wanted to check
+
+I wanted to verify that OrderSprout rejects
+a payment greater than the order total.
+
+### Test data
+
+- Item: Birthday cake
+- Order total: €50.00
+- Amount paid: €80.00
+- Customer: Unique test customer
+
+### How I tested it
+
+I used Playwright to enter the order details
+and submit the form.
+
+I checked that the application displayed
+the correct validation error.
+
+Then I used SQL to confirm that the invalid
+order was not saved in the database.
+
+### Expected result
+
+The application should display an error and
+should not save the invalid order.
+
+### Actual result
+
+The expected error message appeared.
+
+The SQL query returned zero saved orders
+for the test customer.
+
+### Result
+
+PASS - Verified locally using Chromium.
+
+### What I learned
+
+I learned how to perform negative testing.
+
+I also learned how to use SQL to check that
+invalid information was not saved.
