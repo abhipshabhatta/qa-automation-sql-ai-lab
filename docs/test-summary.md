@@ -278,3 +278,55 @@ I learned how to perform negative testing.
 
 I also learned how to use SQL to check that
 invalid information was not saved.
+
+
+
+## AUTO-006 - Required Customer Name Validation
+
+### What I wanted to check
+
+I wanted to verify that an order cannot be
+saved without a customer name.
+
+### How I tested it
+
+I used Playwright to enter valid order details
+while leaving the customer name empty.
+
+First, I checked that browser validation
+recognized the missing required field.
+
+Next, I temporarily removed the browser's
+required restriction and submitted the form
+to test Flask's server-side validation.
+
+Finally, I used SQL to check whether the
+invalid order was saved.
+
+### Expected result
+
+- The browser should reject the empty customer name.
+- Flask should display the correct error message.
+- The invalid order should not be saved.
+
+### Actual result
+
+The browser recognized the missing required field.
+
+Flask displayed:
+"Customer name is required."
+
+The SQL query confirmed that no order was saved
+for the unique test item.
+
+### Result
+
+PASS - Verified locally using Chromium.
+
+### What I learned
+
+I learned the difference between browser-side
+and server-side validation.
+
+I also learned why both are important and
+how SQL can confirm that invalid data was not saved.
