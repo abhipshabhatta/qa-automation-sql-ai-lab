@@ -378,3 +378,48 @@ existing record and SQL to verify the saved changes.
 
 I also learned how to calculate and check the
 remaining balance using the database values.
+
+
+
+## AUTO-008 - SQL Order Statistics
+
+### Objective
+
+Verify that SQL correctly calculates order
+statistics using controlled test data.
+
+### Test data
+
+- Maya: €50 total, €10 paid, New
+- Alex: €80 total, €30 paid, In progress
+- Sara: €40 total, €40 paid, Delivered
+
+### Test steps
+
+1. Create three orders using Playwright.
+2. Query the SQLite database.
+3. Count the orders using COUNT().
+4. Calculate financial totals using SUM().
+5. Filter the test records using WHERE.
+6. Group orders by status using GROUP BY.
+
+### Expected results
+
+- Total orders: 3
+- Total value: €170
+- Total paid: €80
+- Remaining balance: €90
+- One order in each of the three statuses
+
+### Actual results
+
+All SQL assertions passed.
+
+### Result
+
+PASS - Verified locally using Chromium.
+
+### What I learned
+
+I practised SQL aggregate functions, filtering,
+grouping, and automated database assertions.
