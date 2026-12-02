@@ -330,3 +330,51 @@ and server-side validation.
 
 I also learned why both are important and
 how SQL can confirm that invalid data was not saved.
+
+
+
+## AUTO-007 - Verify Order Updates Using SQL
+
+### What I wanted to check
+
+I wanted to make sure that changes made to an
+existing order were correctly saved in SQLite.
+
+### How I tested it
+
+I used Playwright to create a new order for
+a birthday cake costing €50, with €10 paid.
+
+Then I opened the editing form, changed the
+paid amount to €30 and changed the status
+from New to In progress.
+
+After saving, I used SQL to find the order
+in the SQLite database.
+
+### Expected result
+
+- Total amount: €50
+- Updated paid amount: €30
+- Remaining balance: €20
+- Updated status: In progress
+
+### Actual result
+
+The database contained the updated paid amount
+of 3000 cents and the status In progress.
+
+The total remained 5000 cents, and the calculated
+remaining balance was 2000 cents.
+
+### Result
+
+PASS - Verified locally using Chromium.
+
+### What I learned
+
+I learned how to use Playwright to update an
+existing record and SQL to verify the saved changes.
+
+I also learned how to calculate and check the
+remaining balance using the database values.
