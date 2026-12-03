@@ -131,3 +131,56 @@ outstanding payment amounts.
 Ongoing personal learning project.
 
 AI-assisted testing has not yet been implemented.
+
+
+
+## AI-Assisted QA Testing
+
+### AI-001: AI-Generated Payment Validation
+
+File: tests/test_ai_generated_payment.py
+
+This test integrates a local Qwen 2.5 (1.5B)
+language model through Ollama's HTTP API.
+
+The AI generates payment amounts for three
+scenarios:
+
+- Invalid payment
+- Fully paid order
+- Partially paid order
+
+Python validates the AI-generated data.
+Playwright executes the tests against OrderSprout.
+SQL verifies the saved database records.
+
+### Running the AI Test
+
+Requirements:
+- Ollama installed and running
+- Qwen 2.5 (1.5B) downloaded locally
+- Python test environment configured
+
+Download the model:
+
+    ollama pull qwen2.5:1.5b
+
+Run the test:
+
+    RUN_LOCAL_AI=1 python -m pytest tests/test_ai_generated_payment.py -v -s
+
+The AI test is skipped by default when
+RUN_LOCAL_AI is not set to 1.
+
+This keeps the standard GitHub Actions
+test suite independent of the local AI model.
+
+### Current Limitations
+
+The AI generates test inputs for predefined
+scenarios. It does not autonomously discover
+bugs or determine application correctness.
+
+Model-generated values may vary or fail
+validation. Human-defined assertions are
+used to verify the application's behavior.
