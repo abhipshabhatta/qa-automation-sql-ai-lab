@@ -184,3 +184,53 @@ bugs or determine application correctness.
 Model-generated values may vary or fail
 validation. Human-defined assertions are
 used to verify the application's behavior.
+
+
+
+## AI-002: AI-Assisted Test Failure Analysis
+
+Files:
+- ai-testing/demo_failure_test.py
+- ai-testing/analyze_failure.py
+- ai-testing/failure-analysis.md
+- ai-testing/ai-analysis-review.md
+
+This experiment uses a deliberately failing
+Pytest demonstration to investigate how a
+local AI model explains test failures.
+
+The Python analyzer:
+
+1. Executes a demonstration test with Pytest.
+2. Captures the failure output.
+3. Sends the failure and test source to Ollama.
+4. Requests a root-cause analysis from Qwen.
+5. Generates a Markdown debugging report.
+
+### Run the analyzer
+
+Start Ollama, then run:
+
+    python ai-testing/analyze_failure.py
+
+### Findings
+
+The initial AI response contained factual
+errors and reversed the expected and actual
+values.
+
+After improving the prompt and providing
+source code, the model correctly identified
+the root cause.
+
+The AI's suggested correction was still
+incomplete.
+
+### Limitation
+
+This exercise analyses a deliberately
+failing Python test. It does not demonstrate
+a real defect in the OrderSprout application.
+
+AI-generated conclusions require human
+verification.
