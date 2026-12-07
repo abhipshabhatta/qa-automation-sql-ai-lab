@@ -94,6 +94,8 @@ when running the automated tests.
     |   |-- test_order_update_sql.py
     |   |-- test_order_statistics.py
     |   |-- test_ai_generated_payment.py
+    |   |-- demo_browser_failure.py
+
     |
     |-- ai-testing/
     |   |-- analyze_failure.py
@@ -103,6 +105,10 @@ when running the automated tests.
     |   |-- ai-payment-test-results.md
     |   |-- ai-test-case-review.md
     |   |-- order-creation-prompt.md
+    |-- analyze_browser_failure.py
+    |-- browser-failure-analysis.md
+    |-- browser-failure-review.md
+
     |
     |-- sql/
     |-- docs/
@@ -178,10 +184,20 @@ The workflow:
 The latest verified pull-request workflow
 completed with 8 passed and 1 skipped.
 
+
 ## AI-Assisted Testing
 
-Two AI integrations have been implemented
-using a local Qwen 2.5 model through Ollama.
+Three AI-assisted testing experiments have been
+implemented using Qwen 2.5 (1.5B) through Ollama:
+
+- AI-001: AI-generated payment test data
+- AI-002: AI-assisted Python test failure analysis
+- AI-003: AI-assisted Playwright browser failure analysis
+
+All three experiments have been executed locally.
+The AI-generated outputs are verified using
+predefined assertions or human review.
+
 
 ### AI-001: AI-Generated Payment Scenarios
 
@@ -255,22 +271,78 @@ source code, the explanation became more accurate.
 Human review was still needed because the
 suggested correction remained incomplete.
 
+
+
+### AI-003: Browser Test Failure Analysis
+
+Files:
+- tests/demo_browser_failure.py
+- ai-testing/analyze_browser_failure.py
+- ai-testing/browser-failure-analysis.md
+- ai-testing/browser-failure-review.md
+
+This experiment uses Playwright to create a
+real order in OrderSprout.
+
+The test deliberately expects an incorrect
+remaining balance, causing an assertion failure.
+
+The Python analyzer captures the failure,
+sends it and the test source code to Ollama,
+and saves Qwen's debugging explanation.
+
+#### Running AI-003
+
+From the QA Lab directory, with Ollama running:
+
+    python ai-testing/analyze_browser_failure.py
+
+#### Findings
+
+The AI correctly identified an incorrect
+test expectation as the likely cause.
+
+However, it incorrectly described the
+expected value in one part of its response.
+
+Human review confirmed that the application
+displayed the correct balance.
+
+No actual OrderSprout defect was demonstrated.
+
+#### Limitations
+
+This is a controlled failure investigation,
+not autonomous bug discovery.
+
+The AI provides debugging suggestions,
+which must be verified by a human tester.
+
+
 ### AI Limitations
 
-AI-generated output is not automatically
-correct or reliable.
+AI-generated output is not always accurate.
 
-The model may:
-
-- Generate incorrect test data.
+The local AI model may:
+- Generate incorrect or repetitive test data.
 - Misinterpret failure messages.
-- Suggest incorrect fixes.
-- Produce inconsistent responses.
+- Confuse expected and actual values.
+- Suggest incorrect or incomplete fixes.
+- Produce different answers for the same input.
 
-AI-002 uses an intentionally failing Python
-demonstration, not a confirmed application bug.
+AI-001 uses AI-generated test data but relies
+on predefined assertions to evaluate results.
 
-AI-generated results require human verification.
+AI-002 and AI-003 use intentionally failing
+tests to investigate AI-assisted debugging.
+
+Neither experiment demonstrates a confirmed
+defect in the OrderSprout application.
+
+AI-generated conclusions must be verified
+against the source code, actual test results,
+and application requirements.
+
 
 ## Git Workflow
 
@@ -305,18 +377,25 @@ This project has provided practical experience in:
 - AI-assisted debugging
 - Evaluating AI accuracy and limitations
 
+
 ## Project Status
 
 Ongoing personal QA engineering learning project.
 
-Completed:
-- 8 standard automated QA/SQL tests
-- GitHub Actions CI pipeline
-- AI-generated payment testing
-- AI-assisted failure analysis
+### Completed
 
-Possible future improvements:
-- Additional boundary-value testing
-- AI-generated test coverage analysis
-- Automated validation of AI outputs
-- More realistic application-level failure analysis
+- 8 automated functional and SQL tests
+- GitHub Actions CI pipeline
+- Automated HTML test reports
+- AI-001: AI-generated payment testing
+- AI-002: AI-assisted Python failure analysis
+- AI-003: AI-assisted browser failure analysis
+- Git branching and pull request workflow
+
+### Possible Future Improvements
+
+- Boundary-value and edge-case testing
+- Automated evaluation of AI-generated data
+- AI-assisted test coverage analysis
+- Analysis of naturally occurring test failures
+- Improved AI test reports and evidence collection
